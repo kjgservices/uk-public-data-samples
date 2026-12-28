@@ -1,8 +1,8 @@
 # UK Public Data Samples by KG SERVICES
 
-Fresh sample datasets of UK public-sector tenders (Find a Tender), newly incorporated UK companies (Companies House), UK CQC care providers (Care Quality Commission), and UK council planning applications (via PlanIt), published by [KG SERVICES](https://kjgservices.co.uk).
+Fresh sample datasets of UK public-sector tenders (Find a Tender), newly incorporated UK companies (Companies House), UK CQC care providers (Care Quality Commission), UK council planning applications (via PlanIt), and currently recruiting UK clinical trials (ClinicalTrials.gov), published by [KG SERVICES](https://kjgservices.co.uk).
 
-All four files are plain UTF-8 CSV with a header row, ready to open in Excel, Google Sheets, Python, or any BI tool.
+All five files are plain UTF-8 CSV with a header row, ready to open in Excel, Google Sheets, Python, or any BI tool.
 
 | File | Rows | Source | What it contains |
 | --- | --- | --- | --- |
@@ -10,6 +10,7 @@ All four files are plain UTF-8 CSV with a header row, ready to open in Excel, Go
 | [samples/uk-new-companies-sample.csv](samples/uk-new-companies-sample.csv) | 20 | Companies House public register | UK companies incorporated on 26 December 2026, with SIC codes, sector, and registered office |
 | [samples/uk-cqc-care-homes-sample.csv](samples/uk-cqc-care-homes-sample.csv) | 20 | CQC care directory (Care Quality Commission) | UK care homes with latest overall rating, postcode, local authority, provider, Companies House number, beds, and phone |
 | [samples/uk-planning-applications-sample.csv](samples/uk-planning-applications-sample.csv) | 20 | UK council planning registers (via PlanIt) | Recent planning applications from Leeds, Manchester, and Bristol with site address, postcode, description, application type, status, dates, and inferred trades |
+| [samples/clinical-trials-sample.csv](samples/clinical-trials-sample.csv) | 20 | ClinicalTrials.gov | Currently recruiting clinical trials with a UK study site, with sponsor, phase, condition, status, UK locations, and start date |
 
 ## 1. UK public tenders sample
 
@@ -127,6 +128,33 @@ Records cover the site and the proposal only. Applicant names, personal emails, 
 | Leeds | 26/07151/FU | 141 Street Lane Roundhay Leeds LS8 1AA | Glazed canopy to shop front | Full Planning Application | Undecided | 2026-12-22 |
 | Leeds | 26/06900/FU | 2 Raynville Road Bramley Leeds LS12 2TF | Change of use from Funeral Directors to mixed use consisting of a dwelling and retail... | Full Planning Application | Undecided | 2026-12-23 |
 
+## 5. Clinical trials leads sample
+
+Clinical trials that are currently recruiting and have at least one study site in the United Kingdom, taken from the public ClinicalTrials.gov register on 28 December 2026. Useful for UK contract research organisations, clinical trial sites, life sciences recruitment agencies, laboratory equipment suppliers, and regulatory or quality consultancies looking for active studies and sponsors. Product page: [Clinical Trials Leads](https://kjgservices.co.uk/clinical-trials).
+
+### Schema
+
+| Column | Description |
+| --- | --- |
+| `nct_id` | ClinicalTrials.gov study identifier, for example `NCT07761117` |
+| `title` | Study title as registered |
+| `sponsor` | Lead sponsor running the study |
+| `phase` | Trial phase, for example `Phase 2` or `Phase 1/2` (`Not applicable` where no phase applies) |
+| `condition` | Condition or conditions studied, separated by semicolons |
+| `status` | Recruitment status (`Recruiting` for every row in this sample) |
+| `location` | UK towns and cities with a study site, separated by semicolons, followed by the country |
+| `start_date` | Study start date (`YYYY-MM-DD`, or `YYYY-MM` where only the month is registered) |
+
+### First 5 rows
+
+| nct id | title | sponsor | phase | condition | location | start date |
+| --- | --- | --- | --- | --- | --- | --- |
+| NCT07761117 | A Study to Investigate CV Outcomes With Elecoglipron Compared With Placebo in Adult Participants With HFpEF or HFmrEF | AstraZeneca | Phase 3 | Heart Failure With Preserved Ejection Fraction (HFpEF); Heart Failure With Mildly Reduced Ejection Fraction (HFmrEF) | Ashton-under-Lyne; Basildon; Belfast; Birmingham; Brighton; Bristol; Cardiff; Clydebank; Dundee; Glasgow; Kings Lynn; Leeds; London; Sandbach; Southampton; Woodbridge, United Kingdom | 2026-08-24 |
+| NCT06662890 | Heart Attack Blood Oxygen Therapy Trial | NHS National Waiting Times Centre Board | Not applicable | Myocardial Infarct; Remodeling, Left Ventricle | Clydebank, United Kingdom | 2024-10-25 |
+| NCT07219459 | Visugromab, Nivolumab and Lenvatinib Compared to Double Placebo and Lenvatinib in Unresectable or Metastatic Hepatocellular Carcinoma Post Anti-PD-(L)1 Failure | CatalYm GmbH | Phase 2 | Unresectable or Metastatic Hepatocellular Carcinoma; Child-Pugh A Hepatocellular Carcinoma; Failure of First-Line Treatment That Included an Approved Anti PD-(L)1 Compound | Edinburgh; London; Manchester, United Kingdom | 2026-03-19 |
+| NCT04811560 | A Phase 1/2 Study of Bleximenib in Participants With Acute Leukemia (cAMeLot-1) | Janssen Research & Development, LLC | Phase 1/2 | Acute Leukemia; Primary Myelofibrosis; Essential Thrombocythemia | Cardiff; Leeds; Liverpool; London; Manchester; Oxford; Plymouth, United Kingdom | 2021-05-19 |
+| NCT07002320 | Investigating SX-682 in Combination With Apalutamide in Metastatic Castration-resistant Prostate Cancer | Institute of Cancer Research, United Kingdom | Phase 1/2 | Metastatic Castrate-Resistant Prostate Cancer (mCRPC) | Belfast; Cambridge; Sutton, United Kingdom | 2025-04-28 |
+
 ## Python quickstart
 
 Fetch the latest UK public tenders from the KG SERVICES REST API. No API key is required. Uses only the Python standard library.
@@ -154,6 +182,7 @@ Add `keyword` or `cpv` to narrow the results, for example `keyword=construction`
 - [Live Portal and Custom Feeds](https://kjgservices.co.uk): browse all KG SERVICES feeds and request custom data
 - [UK CQC Care Provider Leads](https://kjgservices.co.uk/uk-care-homes): care home leads with ratings, bed counts, and Companies House links
 - [UK Planning Applications](https://kjgservices.co.uk/uk-planning-applications): council planning applications tagged by trade for architects, builders, and installers
+- [Clinical Trials Leads](https://kjgservices.co.uk/clinical-trials): recruiting UK and EU clinical trials with sponsors, phases, and study locations
 - [Daily Radar Alerts](https://radar.kjgservices.co.uk): KG Radar Pro at £29/mo or Agency at £79/mo, with saved watchlists and CSV/JSON export
 - [REST API Docs](https://api.kjgservices.co.uk): zero-key REST API for UK and EU public data
 - [Apify Store](https://apify.com/kg-services): scheduled monitors and exports
@@ -163,4 +192,4 @@ Add `keyword` or `cpv` to narrow the results, for example `keyword=construction`
 
 ## Licence and attribution
 
-Tender data is sourced from Find a Tender, published by the UK Cabinet Office. Company data is sourced from the Companies House public register. Care provider data contains public sector information from the Care Quality Commission. Planning application data is sourced from UK council planning registers via PlanIt and remains subject to the terms of the originating councils. All are public-sector information published under the Open Government Licence v3.0.
+Tender data is sourced from Find a Tender, published by the UK Cabinet Office. Company data is sourced from the Companies House public register. Care provider data contains public sector information from the Care Quality Commission. Planning application data is sourced from UK council planning registers via PlanIt and remains subject to the terms of the originating councils. Tender, company, care provider, and planning application data are public-sector information published under the Open Government Licence v3.0. Clinical trial data is sourced from ClinicalTrials.gov, maintained by the US National Library of Medicine.
