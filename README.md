@@ -1,14 +1,15 @@
 # UK Public Data Samples by KG SERVICES
 
-Fresh sample datasets of UK public-sector tenders (Find a Tender), newly incorporated UK companies (Companies House), and UK CQC care providers (Care Quality Commission), published by [KG SERVICES](https://kjgservices.co.uk).
+Fresh sample datasets of UK public-sector tenders (Find a Tender), newly incorporated UK companies (Companies House), UK CQC care providers (Care Quality Commission), and UK council planning applications (via PlanIt), published by [KG SERVICES](https://kjgservices.co.uk).
 
-All three files are plain UTF-8 CSV with a header row, ready to open in Excel, Google Sheets, Python, or any BI tool.
+All four files are plain UTF-8 CSV with a header row, ready to open in Excel, Google Sheets, Python, or any BI tool.
 
 | File | Rows | Source | What it contains |
 | --- | --- | --- | --- |
 | [samples/uk-public-tenders-sample.csv](samples/uk-public-tenders-sample.csv) | 20 | Find a Tender (FTS) | Open UK public-sector tender notices with buyer, value, sector, CPV code, and deadline |
 | [samples/uk-new-companies-sample.csv](samples/uk-new-companies-sample.csv) | 20 | Companies House public register | UK companies incorporated on 26 December 2026, with SIC codes, sector, and registered office |
 | [samples/uk-cqc-care-homes-sample.csv](samples/uk-cqc-care-homes-sample.csv) | 20 | CQC care directory (Care Quality Commission) | UK care homes with latest overall rating, postcode, local authority, provider, Companies House number, beds, and phone |
+| [samples/uk-planning-applications-sample.csv](samples/uk-planning-applications-sample.csv) | 20 | UK council planning registers (via PlanIt) | Recent planning applications from Leeds, Manchester, and Bristol with site address, postcode, description, application type, status, dates, and inferred trades |
 
 ## 1. UK public tenders sample
 
@@ -90,6 +91,42 @@ UK care homes registered with the Care Quality Commission (CQC), taken from the 
 | GHC Nursing Home | Good | NG16 2GE | Nottinghamshire | Giltbrook Health Care Limited | 40 |
 | Ivy Lodge Retirement Home | Good | YO32 3YP | York | Ivy Lodge Care Limited | 33 |
 
+## 4. UK planning applications sample
+
+Recent UK council planning applications from Leeds, Manchester, and Bristol, collected on 28 December 2026 with the KG SERVICES UK Planning Applications Monitor. Useful for UK architects, construction firms, solar and EV installers, property developers, and commercial fit-out suppliers looking for new project leads. Product page: [UK Planning Applications](https://kjgservices.co.uk/uk-planning-applications).
+
+Records cover the site and the proposal only. Applicant names, personal emails, and phone numbers are not included.
+
+### Schema
+
+| Column | Description |
+| --- | --- |
+| `authority` | Council or planning authority handling the application |
+| `reference` | Council planning application reference |
+| `site_address` | Address of the application site |
+| `postcode` | Site postcode, where published |
+| `description` | Description of the proposed works |
+| `application_type` | Application type as published by the council, for example `Full Planning Application` |
+| `status` | Decision state, for example `Undecided` or `Permitted` |
+| `start_date` | Date the application appeared on the register (`YYYY-MM-DD`) |
+| `received_date` | Date the council received the application |
+| `validated_date` | Date the council validated the application |
+| `decided_date` | Decision date (blank while undecided) |
+| `agent_company` | Agent company name, where published (blank if none) |
+| `inferred_trades` | Trades suggested by the description, separated by semicolons, for example `roofing; solar and EV` |
+| `council_url` | Link to the application on the council planning portal |
+| `planit_url` | Link to the application record on PlanIt |
+
+### First 5 rows
+
+| authority | reference | site address | description | application type | status | start date |
+| --- | --- | --- | --- | --- | --- | --- |
+| Leeds | 26/07103/FU | 21 School Lane Collingham Wetherby LS22 5BQ | Addition of six solar panels to the front roof slope | Full Planning Application | Undecided | 2026-12-23 |
+| Leeds | 26/07040/DPD | 1 Back Lane Guiseley Leeds LS20 8DS | Determination for the installation of solar equipment on domestic premises | Permitted Development Determination | Undecided | 2026-12-24 |
+| Leeds | 26/07141/CLP | Hickory's Smokehouse Adel Otley Road Adel Leeds LS16 7PH | Certificate of Proposed Lawful Development for the installation of two electric vehicle... | Certificate of Proposed Lawful Use | Undecided | 2026-12-21 |
+| Leeds | 26/07151/FU | 141 Street Lane Roundhay Leeds LS8 1AA | Glazed canopy to shop front | Full Planning Application | Undecided | 2026-12-22 |
+| Leeds | 26/06900/FU | 2 Raynville Road Bramley Leeds LS12 2TF | Change of use from Funeral Directors to mixed use consisting of a dwelling and retail... | Full Planning Application | Undecided | 2026-12-23 |
+
 ## Python quickstart
 
 Fetch the latest UK public tenders from the KG SERVICES REST API. No API key is required. Uses only the Python standard library.
@@ -116,6 +153,7 @@ Add `keyword` or `cpv` to narrow the results, for example `keyword=construction`
 
 - [Live Portal and Custom Feeds](https://kjgservices.co.uk): browse all KG SERVICES feeds and request custom data
 - [UK CQC Care Provider Leads](https://kjgservices.co.uk/uk-care-homes): care home leads with ratings, bed counts, and Companies House links
+- [UK Planning Applications](https://kjgservices.co.uk/uk-planning-applications): council planning applications tagged by trade for architects, builders, and installers
 - [Daily Radar Alerts](https://radar.kjgservices.co.uk): KG Radar Pro at £29/mo or Agency at £79/mo, with saved watchlists and CSV/JSON export
 - [REST API Docs](https://api.kjgservices.co.uk): zero-key REST API for UK and EU public data
 - [Apify Store](https://apify.com/kg-services): scheduled monitors and exports
@@ -125,4 +163,4 @@ Add `keyword` or `cpv` to narrow the results, for example `keyword=construction`
 
 ## Licence and attribution
 
-Tender data is sourced from Find a Tender, published by the UK Cabinet Office. Company data is sourced from the Companies House public register. Care provider data contains public sector information from the Care Quality Commission. All are public-sector information published under the Open Government Licence v3.0.
+Tender data is sourced from Find a Tender, published by the UK Cabinet Office. Company data is sourced from the Companies House public register. Care provider data contains public sector information from the Care Quality Commission. Planning application data is sourced from UK council planning registers via PlanIt and remains subject to the terms of the originating councils. All are public-sector information published under the Open Government Licence v3.0.
